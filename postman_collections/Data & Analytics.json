@@ -1,0 +1,113 @@
+{
+	"info": {
+		"_postman_id": "808d2963-2cb3-4aa1-85de-247c8fa68bf0",
+		"name": "Data & Analytics",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46960465",
+		"_collection_link": "https://flight-explorer-73833847-3610328.postman.co/workspace/Manikanta-Vinjamuri's-Workspace~fc01f619-7e60-4852-8bdd-791538b30576/collection/46960465-808d2963-2cb3-4aa1-85de-247c8fa68bf0?action=share&source=collection_link&creator=46960465"
+	},
+	"item": [
+		{
+			"name": "Create a Log Entry",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGEyMWIwMzkwNzVmYTczMDJiOWYwOTEiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1NTQ1NDQzMSwiZXhwIjoxNzU1NTQwODMxfQ.LdVcNEGITJNMdj_burs_8GHX90NpY9B5KSZbxTpf4Hg",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"event\": \"units_consumed\",\r\n  \"value\": 2.5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/devices/68a21d509075fa7302b9f0a4/logs",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"devices",
+						"68a21d509075fa7302b9f0a4",
+						"logs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Fetch Last 10 Logs",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGEyMWIwMzkwNzVmYTczMDJiOWYwOTEiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1NTQ1NDQzMSwiZXhwIjoxNzU1NTQwODMxfQ.LdVcNEGITJNMdj_burs_8GHX90NpY9B5KSZbxTpf4Hg",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/devices/68a21d509075fa7302b9f0a4/logs?limit=10",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"devices",
+						"68a21d509075fa7302b9f0a4",
+						"logs"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Aggregated Usage (last 24h)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGEyMWIwMzkwNzVmYTczMDJiOWYwOTEiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1NTQ1NDQzMSwiZXhwIjoxNzU1NTQwODMxfQ.LdVcNEGITJNMdj_burs_8GHX90NpY9B5KSZbxTpf4Hg",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/devices/68a21d509075fa7302b9f0a4/usage?range=24h",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"devices",
+						"68a21d509075fa7302b9f0a4",
+						"usage"
+					],
+					"query": [
+						{
+							"key": "range",
+							"value": "24h"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

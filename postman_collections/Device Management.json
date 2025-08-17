@@ -1,0 +1,195 @@
+{
+	"info": {
+		"_postman_id": "0109fd15-aea1-4490-9d0c-3a1667acb456",
+		"name": "Device Management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46960465",
+		"_collection_link": "https://flight-explorer-73833847-3610328.postman.co/workspace/Manikanta-Vinjamuri's-Workspace~fc01f619-7e60-4852-8bdd-791538b30576/collection/46960465-0109fd15-aea1-4490-9d0c-3a1667acb456?action=share&source=collection_link&creator=46960465"
+	},
+	"item": [
+		{
+			"name": "Device Heartbeat",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGEyMWIwMzkwNzVmYTczMDJiOWYwOTEiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1NTQ1NDQzMSwiZXhwIjoxNzU1NTQwODMxfQ.LdVcNEGITJNMdj_burs_8GHX90NpY9B5KSZbxTpf4Hg",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"status\": \"active\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/devices/68a21d509075fa7302b9f0a4/heartbeat",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"devices",
+						"68a21d509075fa7302b9f0a4",
+						"heartbeat"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Register a Device",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGEyMWIwMzkwNzVmYTczMDJiOWYwOTEiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1NTQ1NDQzMSwiZXhwIjoxNzU1NTQwODMxfQ.LdVcNEGITJNMdj_burs_8GHX90NpY9B5KSZbxTpf4Hg",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Living Room Light\",\r\n  \"type\": \"light\",\r\n  \"status\": \"active\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/devices",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"devices"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Device",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGEyMWIwMzkwNzVmYTczMDJiOWYwOTEiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1NTQ1NDQzMSwiZXhwIjoxNzU1NTQwODMxfQ.LdVcNEGITJNMdj_burs_8GHX90NpY9B5KSZbxTpf4Hg",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/devices/68a21c439075fa7302b9f097",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"devices",
+						"68a21c439075fa7302b9f097"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List All Devices",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGEyMWIwMzkwNzVmYTczMDJiOWYwOTEiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1NTQ1NDQzMSwiZXhwIjoxNzU1NTQwODMxfQ.LdVcNEGITJNMdj_burs_8GHX90NpY9B5KSZbxTpf4Hg",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/devices?type=light&status=active",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"devices"
+					],
+					"query": [
+						{
+							"key": "type",
+							"value": "light"
+						},
+						{
+							"key": "status",
+							"value": "active"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Device",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGEyMWIwMzkwNzVmYTczMDJiOWYwOTEiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1NTQ1NDQzMSwiZXhwIjoxNzU1NTQwODMxfQ.LdVcNEGITJNMdj_burs_8GHX90NpY9B5KSZbxTpf4Hg",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Bedroom Light\",\r\n  \"status\": \"inactive\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/devices/68a21c439075fa7302b9f097",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"devices",
+						"68a21c439075fa7302b9f097"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
